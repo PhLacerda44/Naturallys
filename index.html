@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naturallys - Produtos e Clientes</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f3f9f3;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #4CAF50, #FF9800);
+      color: white;
+      text-align: center;
+      padding: 25px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    main {
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    section {
+      margin-bottom: 50px;
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #4CAF50;
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background: #4CAF50;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    tr:hover {
+      background: #fff3e0;
+      transition: 0.3s;
+    }
+
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+      align-items: center;
+    }
+
+    input, select, button {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #4CAF50;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+
+    button.adicionar {
+      background: #4CAF50;
+      color: white;
+    }
+
+    button.adicionar:hover {
+      background: #45a049;
+    }
+
+    button.editar {
+      background: #2196F3;
+      color: white;
+      margin-right: 5px;
+    }
+
+    button.editar:hover {
+      background: #1976D2;
+    }
+
+    button.excluir {
+      background: #f44336;
+      color: white;
+    }
+
+    button.excluir:hover {
+      background: #d32f2f;
+    }
+
+    footer {
+      background: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍎 Naturallys 🍊</h1>
+    <p>Frutas, Queijos, Sucos Naturais e muito mais!</p>
+  </header>
+
+  <main>
+    <!-- Produtos -->
+    <section>
+      <h2>📦 Produtos</h2>
+      <table id="tabela-produtos">
+        <thead>
+          <tr>
+            <th>Categoria</th>
+            <th>Produto</th>
+            <th>Preço (R$)</th>
+            <th>Disponibilidade</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Frutas</td>
+            <td>Banana</td>
+            <td>5,00/kg</td>
+            <td>Disponível</td>
+            <td>
+              <button class="editar">✏️ Editar</button>
+              <button class="excluir">❌ Excluir</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Formulário para adicionar produtos -->
+      <form id="form-produto">
+        <select id="categoria-produto" required>
+          <option value="">Categoria</option>
+          <option>Frutas</option>
+          <option>Queijos</option>
+          <option>Pastéis</option>
+          <option>Sucos</option>
+        </select>
+        <input type="text" id="nome-produto" placeholder="Produto" required>
+        <input type="text" id="preco-produto" placeholder="Preço (R$)" required>
+        <select id="disponibilidade-produto" required>
+          <option value="">Disponibilidade</option>
+          <option>Disponível</option>
+          <option>Indisponível</option>
+        </select>
+        <button type="submit" class="adicionar">Adicionar Produto</button>
+      </form>
+    </section>
+
+    <!-- Clientes -->
+    <section>
+      <h2>👥 Clientes</h2>
+      <table id="tabela-clientes">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Contato</th>
+            <th>Produto de Interesse</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Maria Silva</td>
+            <td>(11) 91234-5678</td>
+            <td>Queijo Minas</td>
+            <td>
+              <button class="editar">✏️ Editar</button>
+              <button class="excluir">❌ Excluir</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Formulário para adicionar clientes -->
+      <form id="form-cliente">
+        <input type="text" id="nome-cliente" placeholder="Nome" required>
+        <input type="text" id="contato-cliente" placeholder="Contato" required>
+        <input type="text" id="interesse-cliente" placeholder="Produto de Interesse" required>
+        <button type="submit" class="adicionar">Adicionar Cliente</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Naturallys - Produtos Naturais</p>
+  </footer>
+
+  <script>
+    // Função para adicionar eventos aos botões de editar/excluir
+    function adicionarEventosLinha(linha) {
+      const btnEditar = linha.querySelector(".editar");
+      const btnExcluir = linha.querySelector(".excluir");
+
+      // Excluir linha
+      btnExcluir.addEventListener("click", () => {
+        linha.remove();
+      });
+
+      // Editar linha
+      btnEditar.addEventListener("click", () => {
+        if (btnEditar.textContent.includes("Editar")) {
+          // Transformar células em inputs
+          for (let i = 0; i < linha.cells.length - 1; i++) {
+            const valor = linha.cells[i].textContent;
+            linha.cells[i].innerHTML = `<input type="text" value="${valor}">`;
+          }
+          btnEditar.textContent = "💾 Salvar";
+        } else {
+          // Salvar edição
+          for (let i = 0; i < linha.cells.length - 1; i++) {
+            const input = linha.cells[i].querySelector("input");
+            if (input) {
+              linha.cells[i].textContent = input.value;
+            }
+          }
+          btnEditar.textContent = "✏️ Editar";
+        }
+      });
+    }
+
+    // Adicionar Produto
+    document.getElementById("form-produto").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const categoria = document.getElementById("categoria-produto").value;
+      const nome = document.getElementById("nome-produto").value;
+      const preco = document.getElementById("preco-produto").value;
+      const disponibilidade = document.getElementById("disponibilidade-produto").value;
+
+      const tabela = document.getElementById("tabela-produtos").querySelector("tbody");
+      const novaLinha = tabela.insertRow();
+
+      novaLinha.innerHTML = `
+        <td>${categoria}</td>
+        <td>${nome}</td>
+        <td>${preco}</td>
+        <td>${disponibilidade}</td>
+        <td>
+          <button class="editar">✏️ Editar</button>
+          <button class="excluir">❌ Excluir</button>
+        </td>
+      `;
+
+      adicionarEventosLinha(novaLinha);
+      this.reset();
+    });
+
+    // Adicionar Cliente
+    document.getElementById("form-cliente").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome-cliente").value;
+      const contato = document.getElementById("contato-cliente").value;
+      const interesse = document.getElementById("interesse-cliente").value;
+
+      const tabela = document.getElementById("tabela-clientes").querySelector("tbody");
+      const novaLinha = tabela.insertRow();
+
+      novaLinha.innerHTML = `
+        <td>${nome}</td>
+        <td>${contato}</td>
+        <td>${interesse}</td>
+        <td>
+          <button class="editar">✏️ Editar</button>
+          <button class="excluir">❌ Excluir</button>
+        </td>
+      `;
+
+      adicionarEventosLinha(novaLinha);
+      this.reset();
+    });
+
+    // Ativar os botões já existentes
+    document.querySelectorAll("#tabela-produtos tbody tr, #tabela-clientes tbody tr")
+      .forEach(tr => adicionarEventosLinha(tr));
+  </script>
+</body>
+</html>
